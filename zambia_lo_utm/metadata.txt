@@ -1,0 +1,33 @@
+[general]
+name=Zambia Lo UTM Converter
+qgisMinimumVersion=3.22
+qgisMaximumVersion=3.99
+description=Convert coordinates in Zambia between the Lo belts Lo23-Lo33 (Arc 1950, Y westing / X southing) and UTM zones 34S, 35S and 36S.
+about=For Zambia only. Converts single points, vector layers and CSV files between the Zambian Lo (Gauss conform) belts Lo23, Lo25, Lo27, Lo29, Lo31 and Lo33 and UTM zones 34S, 35S and 36S. The Lo belts are Transverse Mercator on the Arc 1950 datum (Clarke 1880 Arc ellipsoid a=6378249.145 m, 1/f=293.4663077), central meridian = belt longitude, scale factor 1, false easting/northing 0, with positive Y westing and X southing as on title deeds. Lo to Arc 1950 UTM (EPSG:20934-20936) is an exact map-projection change with no datum shift. The optional WGS 84 output (EPSG:32734-32736, EPSG:4326) uses the Zambia-specific EPSG:1120 "Arc 1950 to WGS 84 (8)" 3-parameter shift, which is accurate to about 41 m only and is not suitable for title deeds, cadastral or survey work. The dialog suggests the right Lo belt from a point's longitude and warns about points outside Zambia, outside the chosen belt (+/-1 degree) or zone, or with swapped columns. No external Python packages are needed.
+version=1.2.0
+author=Kenneth Nondo
+email=kennethnondo@gmail.com
+homepage=https://github.com/keinny/LO29_UTM35S-QGIS-PLUGIN
+repository=https://github.com/keinny/LO29_UTM35S-QGIS-PLUGIN
+tracker=https://github.com/keinny/LO29_UTM35S-QGIS-PLUGIN/issues
+category=Vector
+icon=icon.png
+tags=zambia,lo,lo23,lo25,lo27,lo29,lo31,lo33,gauss conform,utm,arc 1950,coordinate conversion,transformation,survey,cadastre,africa
+experimental=False
+deprecated=False
+hasProcessingProvider=no
+server=False
+changelog=
+    1.2.0 (2026-12-22)
+    - First public release on plugins.qgis.org, licensed GPL-2.0-or-later.
+    - Release package cleaned; tests use synthetic reference points.
+    - Code style fixes. Author contact details added.
+    1.1.0 (2026-12-15)
+    - All Zambian Lo belts: Lo23, Lo25, Lo27, Lo29, Lo31, Lo33 (default Lo29).
+    - Belt suggestion from a point's longitude, with a "Use LoNN" button.
+    - Warning for points outside the chosen belt (+/-1 degree); per-belt counts for layers and CSV files.
+    - WGS 84 option forced to EPSG:1120 (Zambia, about 41 m); accuracy shown in the dialog.
+    - Fix: the saved To system was not always restored.
+    1.0.0 (2026-12-15)
+    - Lo29 <-> UTM 34S/35S/36S (Arc 1950 or WGS 84) and longitude/latitude.
+    - Single point, vector layer and CSV conversion with range warnings.
